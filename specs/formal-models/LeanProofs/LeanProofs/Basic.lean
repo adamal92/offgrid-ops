@@ -4,9 +4,11 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Adam Livne
 -/
 
-import Mathlib
+-- import Mathlib
 import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Sym.Sym2
+import Mathlib.Data.Set.Basic
+import Mathlib.Tactic
 
 -- import tactic
 
@@ -308,4 +310,3 @@ variable (n : ℕ)
 #eval ()
 
 #eval exampleTriangleGraph.edges.powerset.card
-

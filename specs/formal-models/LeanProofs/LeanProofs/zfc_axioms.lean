@@ -1,11 +1,16 @@
 -- Zermelo–Fraenkel Set Theory with the Axiom of Choice (ZFC) in Lean 4
 -- This file provides a formalization skeleton of the ZFC axioms.
 
+-- import Mathlib.Data.Set.Basic
+-- import Mathlib.Tactic
+
 opaque Set : Type
 
 -- Membership relation
 opaque mem : Set → Set → Prop
-local infix:50 " ∈ " => mem
+-- local infix:50 " ∈ " => mem
+instance : Membership Set Set where
+  mem := mem
 
 -- Subset relation definition
 def Subset (A B : Set) : Prop := ∀ x, x ∈ A → x ∈ B
