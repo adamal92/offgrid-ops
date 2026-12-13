@@ -1,3 +1,5 @@
+// https://marketplace.visualstudio.com/items?itemName=PKief.material-icon-theme#icon-sources
+// https://github.com/material-extensions/vscode-material-icon-theme
 {
   "material-icon-theme.folders.associations": {
     "firmware": "assembly",
@@ -9,7 +11,8 @@
     "formal-models": "Rules",
     "workers": "trigger",
     "out-tsc": "dist",
-    "SQLite": "database"
+    "SQLite": "database",
+    "portfolio-website": "Ui"
   },
   "material-icon-theme.files.associations": {
     "*bun*": "bun",

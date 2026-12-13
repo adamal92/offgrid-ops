@@ -1,6 +1,8 @@
 -- Zermelo–Fraenkel Set Theory with the Axiom of Choice (ZFC) in Lean 4
 -- This file provides a formalization skeleton of the ZFC axioms.
 
+namespace ZFC
+
 -- import Mathlib.Data.Set.Basic
 -- import Mathlib.Tactic
 
@@ -50,3 +52,5 @@ axiom regularity (A : Set) : (∃ x, x ∈ A) → ∃ y ∈ A, ∀ z ∈ A, ¬(z
 
 -- Axiom of Choice
 axiom choice (C : Set) : (∀ x ∈ C, ∃ y, y ∈ x) → ∃ f : Set → Set, ∀ x ∈ C, f x ∈ x
+
+end ZFC

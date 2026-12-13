@@ -6,7 +6,7 @@ Authors: Adam Livne
 
 import Mathlib.Data.Set.Basic
 
-set_option trace.Meta.synthInstance true
+-- set_option trace.Meta.synthInstance true
 
 /-! Set Theory Basic Definitions -/
 
