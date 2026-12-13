@@ -49,3 +49,8 @@ test-output
 
 # Lean 4 / Lake
 specs/formal-models/Lean/.lake/
+
+# MSVC Windows builds of rustc generate these, which store debugging information
+*.pdb
+
+packages/rust/**/*.exe
