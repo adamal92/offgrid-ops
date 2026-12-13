@@ -9,7 +9,7 @@ import Mathlib.Data.Set.Basic
 
 /-! Extensionality -/
 
-set_option trace.Meta.synthInstance true
+-- set_option trace.Meta.synthInstance true
 
 -- axiom Extensionality := { A: Set, B: Set } : a = b ↔ ∀a∈A(a∈B) ∧ ∀b∈B(b∈A)
 

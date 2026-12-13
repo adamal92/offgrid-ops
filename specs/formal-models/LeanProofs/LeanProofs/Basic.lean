@@ -6,9 +6,14 @@ Authors: Adam Livne
 
 -- import Mathlib
 import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Sym.Sym2
-import Mathlib.Data.Set.Basic
-import Mathlib.Tactic
+-- import Mathlib.Data.Sym.Sym2
+-- import Mathlib.Data.Set.Basic
+-- import Mathlib.Tactic
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Finset.Prod
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
 
 -- import tactic
 
@@ -17,16 +22,18 @@ import Mathlib.Tactic
 /-! ...jjjjjjjjjjjjjjjjjj -/
 
 example {m n : ℤ} (h1 : m + 3 ≤ 2 * n - 1) (h2 : n ≤ 5) : m ≤ 6 := by
-  have h3 :=
-  calc
-    m + 3 ≤ 2 * n - 1 := by rel [h1]
-    _ ≤ 2 * 5 - 1 := by rel [h2]
-    _ = 9 := by ring
-  linarith [h3]
+  -- have h3 :=
+  -- calc
+  --   m + 3 ≤ 2 * n - 1 := by rel [h1]
+  --   _ ≤ 2 * 5 - 1 := by rel [h2]
+  --   _ = 9 := by ring
+  -- linarith [h3]
+  linarith
 
 example {t : ℝ} (h1 : t ^ 2 = 3 * t) (h2 : t ≥ 1) : t ≥ 2 := by
   have h3 :=
-  calc t * t = t ^ 2 := by ring
+  -- calc t * t = t ^ 2 := by ring
+  calc t * t = t ^ 2 := by rw [pow_two]
     _ = 3 * t := by rw [h1]
   have h4 : t ≠ 0 := by linarith
   have h5 : t = 3 := by
@@ -40,7 +47,8 @@ example {a b : ℝ} (h1 : a ^ 2 = b ^ 2 + 1) (h2 : a ≥ 0) : a ≥ 1 := by
   calc
     a ^ 2 = b ^ 2 + 1 := by rw [h1]
     _ ≥ 1 := by nlinarith
-    _ = 1 ^ 2 := by ring
+    --  _ = 1 ^ 2 := by ring
+    _ = 1 ^ 2 := by simp
   nlinarith
 
 -- -------------------------
@@ -305,8 +313,9 @@ variable (n : ℕ)
 #eval 2 ∈ exampleTriangleGraph.vertices
 #eval exampleTriangleGraph.vertices.card
 #eval exampleTriangleGraph.vertices.powerset.card
-#eval exampleTriangleGraph.vertices.powerset
-#eval ((∅ : Finset Nat), ({∅} : Finset (Finset Nat)))
+-- #eval exampleTriangleGraph.vertices.powerset
+-- #eval ((∅ : Finset Nat), ({∅} : Finset (Finset Nat)))
+#eval ((∅ : Finset Nat).card, ({∅} : Finset (Finset Nat)).card)
 #eval ()
 
 #eval exampleTriangleGraph.edges.powerset.card

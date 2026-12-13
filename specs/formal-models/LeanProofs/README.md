@@ -1,5 +1,9 @@
 # LeanProofs
 
+## Local builds
+
+On a fresh checkout, run `nx run @offgrid-ops-monorepo/formal-models/Lean:cache` once to download Mathlib's precompiled artifacts. Then use `nx run @offgrid-ops-monorepo/formal-models/Lean:build`; Lake reuses the downloaded artifacts and incrementally rebuilds changed modules.
+
 ## GitHub configuration
 
 To set up your new GitHub repository, follow these steps:
