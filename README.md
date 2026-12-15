@@ -1,5 +1,26 @@
 # OffgridOpsMonorepo
 
+## Takeoff-33.50
+
+Takeoff-33.50 is integrated at `apps/takeoff` as a Git subtree. Its original
+commit history remains available in this repository, and all original branches
+and tags are preserved as read-only `takeoff/*` refs.
+
+Common commands:
+
+```sh
+corepack pnpm exec nx show projects
+corepack pnpm exec nx build @offgrid-ops-monorepo/takeoff-client
+corepack pnpm exec nx test @offgrid-ops-monorepo/takeoff-client
+corepack pnpm exec nx build @offgrid-ops-monorepo/takeoff-server
+corepack pnpm exec nx test @offgrid-ops-monorepo/takeoff-server
+corepack pnpm exec nx serve @offgrid-ops-monorepo/takeoff-server
+```
+
+The root dev container provides Node 24, pnpm, Bun, .NET 8, Rust/Cargo, Docker,
+Lean 4, and LaTeX. Open the repository in a Dev Container and use
+`pnpm install --frozen-lockfile` plus the Nx commands above.
+
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.

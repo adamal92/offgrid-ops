@@ -1,0 +1,33 @@
+{
+  "name": "@offgrid-ops-monorepo/takeoff-client",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "tags": ["scope:client", "platform:web", "app:takeoff"],
+  "targets": {
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "corepack pnpm --dir apps/takeoff/client dev"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{projectRoot}/dist"],
+      "options": {
+        "command": "corepack pnpm --dir apps/takeoff/client build"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "corepack pnpm --dir apps/takeoff/client test"
+      }
+    },
+    "test-watch": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "corepack pnpm --dir apps/takeoff/client test:watch"
+      }
+    }
+  }
+}
