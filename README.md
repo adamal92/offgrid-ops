@@ -2,6 +2,64 @@
 
 Main Monorepo Index File: [DOCUMENTATION INDEX](DOCUMENTATION_INDEX.md)
 
+## Supported Nx commands
+
+Use `corepack pnpm exec nx <command>` for workspace-level operations and
+`corepack pnpm exec nx run <project>:<target>` for a specific project target.
+Project names containing `/` or `@` must be passed as shown below.
+
+Workspace discovery and project graph:
+
+```sh
+corepack pnpm exec nx show projects
+corepack pnpm exec nx show project @offgrid-ops-monorepo/takeoff-client
+corepack pnpm exec nx graph
+```
+
+Run tasks across supported projects:
+
+```sh
+# Takeoff client
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:test
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:lint
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:serve
+
+# Takeoff server
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-server:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-server:test
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-server:serve
+
+# Edger
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:test
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:lint
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:serve
+
+# Edger end-to-end tests
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger-e2e:e2e
+
+# Rust projects
+corepack pnpm exec nx run @offgrid-ops-monorepo/rust/rust-edge:build:rust
+corepack pnpm exec nx run @offgrid-ops-monorepo/rust/rust-firmware:build:rust
+
+# Lean formal models
+corepack pnpm exec nx run @offgrid-ops-monorepo/formal-models/Lean:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/formal-models/Lean:check
+corepack pnpm exec nx run @offgrid-ops-monorepo/formal-models/Lean:clean
+```
+
+For a batch of projects, use Nx run-many:
+
+```sh
+corepack pnpm exec nx run-many -t build
+corepack pnpm exec nx run-many -t test
+corepack pnpm exec nx run-many -t lint --projects=@offgrid-ops-monorepo/takeoff-client,@offgrid-ops-monorepo/edger,@offgrid-ops-monorepo/edger-e2e
+```
+
+Available targets vary by project. Run `nx show project <project-name>` or
+`nx show projects` to confirm targets in the current workspace.
+
 ## Takeoff-33.50
 
 Takeoff-33.50 is integrated at `apps/takeoff` as a Git subtree. Its original
