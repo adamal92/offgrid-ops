@@ -158,5 +158,6 @@ Documentation files in this repository, excluding dependency, build, generated, 
 
 ## Tools
 
+- [devcontainers](<tools/dev-environment/devcontainers.md>)
 - [TaktiKIT init commands](<tools/dev-environment/TaktiKIT%20init%20commands.md>)
 

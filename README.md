@@ -77,11 +77,25 @@ corepack pnpm exec nx test @offgrid-ops-monorepo/takeoff-server
 corepack pnpm exec nx serve @offgrid-ops-monorepo/takeoff-server
 ```
 
-The root dev container provides Node 24, pnpm, Bun, .NET 11, Rust/Cargo, Docker,
-Lean 4, and LaTeX. Open the repository in a Dev Container and use
-`pnpm install --frozen-lockfile` plus the Nx commands above.
+## Dev Container
+
+The root dev container (`.devcontainer/`) provides Node 24, pnpm, Bun, .NET 11,
+Rust/Cargo, Docker-in-Docker, Lean 4, LaTeX, and a `mongo:7.0` service.
+
+To use it, open the repository in VS Code with the Dev Containers extension and
+run **Dev Containers: Reopen in Container** (or use `devcontainer up
+--workspace-folder .` from the CLI). On first creation, `post-create.sh`
+initializes submodules and runs `pnpm install --frozen-lockfile` and
+`dotnet restore`.
+
+See [Dev Containers guide](tools/dev-environment/devcontainers.md) for full
+setup instructions, ports, MongoDB connection notes, CLI usage, and
+troubleshooting.
+
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+
+---
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
 
