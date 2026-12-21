@@ -1,5 +1,7 @@
 # OffgridOpsMonorepo
 
+Main Monorepo Index File: [DOCUMENTATION INDEX](DOCUMENTATION_INDEX.md)
+
 ## Takeoff-33.50
 
 Takeoff-33.50 is integrated at `apps/takeoff` as a Git subtree. Its original

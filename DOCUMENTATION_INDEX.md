@@ -2,6 +2,15 @@
 
 Documentation files in this repository, excluding dependency, build, generated, and VCS metadata directories.
 
+## Indices
+[takeoff index](<apps\takeoff\docs\index.md>)
+
+## Main Docs
+- Repo [README](<README.md>)
+- Takeoff [README](<apps/takeoff/README.md>)
+    - SozinComet.Storage.Sqlite [README](<apps/takeoff/server/SparkySparky/SozinComet.Storage.Sqlite/README.md>)
+    - LeanProofs [README](<specs/formal-models/LeanProofs/README.md>)
+
 ## Apps
 
 - [agentic-team-api](<apps/takeoff/docs/agentic-team-api.md>)
