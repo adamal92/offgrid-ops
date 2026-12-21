@@ -1,0 +1,41 @@
+{
+  "name": "@offgrid-ops-monorepo/takeoff-server",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "tags": ["scope:server", "platform:dotnet", "app:takeoff"],
+  "targets": {
+    "restore": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln"
+      }
+    },
+    "build": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["restore"],
+      "options": {
+        "command": "dotnet build apps/takeoff/server/SparkySparky/SparkySparky.sln --no-restore"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "dotnet test apps/takeoff/server/SparkySparky/SparkySparky.sln --no-build --no-restore"
+      }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["build"],
+      "options": {
+        "command": "dotnet run --project apps/takeoff/server/SparkySparky/SparkySparky/SparkySparky.csproj --no-build --no-launch-profile"
+      }
+    },
+    "compose": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "docker compose -f apps/takeoff/docker-compose.yml up --build"
+      }
+    }
+  }
+}
