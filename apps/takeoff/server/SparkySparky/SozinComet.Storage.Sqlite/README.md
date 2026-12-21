@@ -12,4 +12,4 @@ services.AddSqliteChunkVectorStore(
 
 Set `vectorDimensions` to the output size of the chosen embedding model. The same embedding model and dimensions must be used for stored chunks and search queries. Generate embeddings in the calling application (for example through `Microsoft.Extensions.AI`); this project only persists and searches vectors.
 
-The SQLite connector is a prerelease package, so its version is pinned in the project file. Keep all projects targeting .NET 8.0 and run the storage tests on each deployment platform to verify the native SQLite extension is available there.
+The SQLite connector is a prerelease package, so its version is pinned in the project file. Keep all projects targeting .NET 11.0 and run the storage tests on each deployment platform to verify the native SQLite extension is available there.

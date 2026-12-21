@@ -1,6 +1,6 @@
 # BlueFlame API
 
-BlueFlame is a standalone .NET 8 C# class library. It provides a read-only,
+BlueFlame is a standalone .NET 11 C# class library. It provides a read-only,
 in-memory catalog of the featured implementations listed in the local Blue
 Flame product brief. It is not currently wired into the ASP.NET Core API or
 SozinComet.

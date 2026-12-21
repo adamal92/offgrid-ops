@@ -13,7 +13,7 @@ flowchart LR
     FireControl["FireControl<br/>F# Say Implementation<br/>--planning (not implemented)--"]
     SQLiteStorage["SQLiteStorage<br/>RAG Local Storage<br/>--in dev (data augmentation)--"]
     TheThirdEye["TheThirdEye<br/>Multithreaded Streams Proccessing"]
-    BlueFlame["BlueFlame<br/>Read-only Rockets Models Catalog/Repository<br/>.NET 8 Library"]
+    BlueFlame["BlueFlame<br/>Read-only Rockets Models Catalog/Repository<br/>.NET 11 Library"]
     MongoDB[("MongoDB")]
 
     Browser -->|"HTTP / JSON"| API

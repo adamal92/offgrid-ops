@@ -119,7 +119,7 @@ dotnet test server\SparkySparky\SozinComet.Tests\SozinComet.Tests.csproj --filte
 
 ## Project dependencies
 
-The `SozinComet` library targets .NET 8 and uses OllamaSharp, Microsoft.Extensions.AI, and Microsoft.Agents.AI. The separate `SozinComet.Storage.Sqlite` library provides SQLite-backed vector storage; it is not needed to run the current in-memory operator harness.
+The `SozinComet` library targets .NET 11 and uses OllamaSharp, Microsoft.Extensions.AI, and Microsoft.Agents.AI. The separate `SozinComet.Storage.Sqlite` library provides SQLite-backed vector storage; it is not needed to run the current in-memory operator harness.
 
 ## Related documentation
 

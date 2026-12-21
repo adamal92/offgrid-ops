@@ -17,7 +17,7 @@ corepack pnpm exec nx test @offgrid-ops-monorepo/takeoff-server
 corepack pnpm exec nx serve @offgrid-ops-monorepo/takeoff-server
 ```
 
-The root dev container provides Node 24, pnpm, Bun, .NET 8, Rust/Cargo, Docker,
+The root dev container provides Node 24, pnpm, Bun, .NET 11, Rust/Cargo, Docker,
 Lean 4, and LaTeX. Open the repository in a Dev Container and use
 `pnpm install --frozen-lockfile` plus the Nx commands above.
 

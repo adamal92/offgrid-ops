@@ -202,7 +202,7 @@ flowchart LR
 The core contracts and models below are implemented in the existing
 `SozinComet.Services` and
 `SozinComet.Models` namespaces, matching the current project organization,
-nullable-reference settings, .NET 8 target, and async `CancellationToken`
+nullable-reference settings, .NET 11 target, and async `CancellationToken`
 conventions.
 
 ### Public SozinComet API
