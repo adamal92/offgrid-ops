@@ -1,9 +1,11 @@
 packages:
   - 'packages/*'
   - 'apps/*'
+  - 'apps/takeoff/client'
   - 'types/*'
   - 'specs/formal-models/LeanProofs/*'
 autoInstallPeers: true
+strictPeerDependencies: false
 allowBuilds:
   '@parcel/watcher': true
   '@tensorflow/tfjs-node': true

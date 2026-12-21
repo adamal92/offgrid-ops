@@ -2,6 +2,7 @@
   "name": "@offgrid-ops-monorepo/source",
   "version": "0.0.0",
   "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
   "scripts": {},
   "private": true,
   "devDependencies": {
