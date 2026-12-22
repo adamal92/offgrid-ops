@@ -54,3 +54,4 @@ specs/formal-models/Lean/.lake/
 *.pdb
 
 packages/rust/**/*.exe
+.nx/polygraph
