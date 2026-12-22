@@ -16,8 +16,10 @@ This repository includes a root [Dev Container](../../.devcontainer/devcontainer
 1. Open the repository root (`offgrid-ops-monorepo`) in VS Code.
 2. Open the Command Palette (`Ctrl+Shift+P` / `Cmd+Shift+P`) and run:
    **Dev Containers: Reopen in Container** (or click the prompt VS Code shows automatically).
-3. Wait for the first build to complete. Docker builds `.devcontainer/Dockerfile`, installs the configured features, starts the `mongodb` service, and runs `.devcontainer/post-create.sh`.
-4. Once connected, you are inside `/workspaces/offgrid-ops-monorepo` as user `vscode` with dependencies already installed and restored.
+3. Wait for the first build to complete. Docker builds `.devcontainer/Dockerfile` (using `.devcontainer/` as the build context, without copying your local repo), installs the configured features, starts the `mongodb` service, and runs `/usr/local/bin/post-create.sh` to clone the remote repository into the `workspace-data` Docker volume.
+4. Once connected, you are inside `/workspaces/offgrid-ops-monorepo` as user `vscode` with the cloned repository, submodules, and dependencies ready.
+
+> **Note:** Subsequent restarts reuse the existing `workspace-data` volume and do not re-clone or overwrite your in-container work. To start fresh from the remote repository, remove the volume (see [Stopping and cleanup](#stopping-and-cleanup)).
 
 ### Using the Dev Container CLI
 
@@ -47,10 +49,10 @@ Configuration lives in `.devcontainer/`:
 
 | File | Purpose |
 | --- | --- |
-| `devcontainer.json` | Container name, features, forwarded ports, `postCreateCommand`, and VS Code extensions |
-| `docker-compose.yml` | Runs `devcontainer` and `mongodb` (`mongo:7.0`) together with a persistent `mongodb-data` volume |
-| `Dockerfile` | Ubuntu 24.04 base image plus LaTeX, `git-lfs`, and Lean 4 (`v4.34.1` via `elan`) |
-| `post-create.sh` | Runs once after container creation to initialize submodules, install dependencies, and print tool versions |
+| `devcontainer.json` | Container name, features, forwarded ports, `postCreateCommand` / `postStartCommand`, and VS Code extensions |
+| `docker-compose.yml` | Runs `devcontainer` and `mongodb` (`mongo:7.0`) together with persistent `workspace-data` and `mongodb-data` volumes (no local bind mount) |
+| `Dockerfile` | Ubuntu 24.04 base image plus LaTeX, `git-lfs`, Lean 4 (`v4.34.1` via `elan`), and the baked-in `/usr/local/bin/post-create.sh` bootstrap script |
+| `post-create.sh` | Clones the remote repo into an empty `workspace-data` volume, initializes submodules, installs dependencies, and prints tool versions |
 
 ### Toolchains and features
 
@@ -78,15 +80,24 @@ Configuration lives in `.devcontainer/`:
 
 ### What `post-create.sh` does
 
-`.devcontainer/post-create.sh` runs automatically on first creation:
+`.devcontainer/post-create.sh` is copied into the image at `/usr/local/bin/post-create.sh` (with CRLF line endings normalized to LF during build) and runs on container creation and start:
 
-1. `git submodule update --init --recursive` (initializes `specs/obsidian/World-Model-Vault`)
-2. `corepack enable` and `corepack prepare pnpm@10.28.0 --activate`
-3. `pnpm install --frozen-lockfile`
-4. `dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln`
-5. Prints installed versions for `node`, `pnpm`, `dotnet`, `rustc`, `cargo`, `lean`, `lake`, and `latexmk`.
+1. Normalizes ownership of `/workspaces/offgrid-ops-monorepo` to `vscode` and adds it to Git `safe.directory`.
+2. If `/workspaces/offgrid-ops-monorepo/.git` does not exist yet, clones `GIT_REPO_URL` (default `https://github.com/adamal92/offgrid-ops.git`) with `--recurse-submodules` (and `--branch "$GIT_REPO_BRANCH"` if set) into the empty `workspace-data` volume.
+3. Runs `git submodule update --init --recursive` (keeps `specs/obsidian/World-Model-Vault` initialized).
+4. Runs `corepack enable` and `corepack prepare pnpm@10.28.0 --activate`.
+5. Runs `pnpm install --frozen-lockfile`.
+6. Runs `dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln`.
+7. Prints installed versions for `node`, `pnpm`, `dotnet`, `rustc`, `cargo`, `lean`, `lake`, and `latexmk`.
 
-Re-run `bash .devcontainer/post-create.sh` (or the individual `pnpm install` / `dotnet restore` commands) whenever dependencies change.
+To target a fork or specific branch before creating the container, set environment variables when starting Compose / Dev Container CLI:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `GIT_REPO_URL` | `https://github.com/adamal92/offgrid-ops.git` | Remote Git URL cloned into `workspace-data`. |
+| `GIT_REPO_BRANCH` | _(empty — remote default branch)_ | Optional branch or tag passed to `git clone --branch`. |
+
+Re-run `bash /usr/local/bin/post-create.sh` (or the individual `pnpm install` / `dotnet restore` commands) whenever dependencies change. Because the script is baked into the image, rebuild the container after editing `.devcontainer/post-create.sh`.
 
 ## Services, ports, and MongoDB
 
@@ -144,7 +155,7 @@ See the root [README](../../README.md) for the full list of supported Nx command
 
 `devcontainer.json` sets `"shutdownAction": "stopCompose"`, so closing the VS Code dev container window (or stopping it) stops both `devcontainer` and `mongodb`.
 
-MongoDB data persists in the `mongodb-data` named volume across restarts. To wipe the database volume completely:
+Both the cloned repository (`workspace-data`) and MongoDB data (`mongodb-data`) persist across restarts. To wipe both volumes (for example, to force a clean re-clone from the remote repository and reset the database):
 
 ```sh
 docker compose -f .devcontainer/docker-compose.yml down --volumes
@@ -152,19 +163,15 @@ docker compose -f .devcontainer/docker-compose.yml down --volumes
 
 ## Troubleshooting
 
-### `post-create.sh` fails on Windows (`\r` / `pipefail` error)
-
-`.devcontainer/post-create.sh` is tracked with LF line endings in Git, but on Windows it may be checked out with CRLF if `core.autocrlf=true` is enabled (and no `.gitattributes` enforces `eol=lf` for `*.sh`). Because the working tree is bind-mounted into the Linux container, `bash .devcontainer/post-create.sh` can fail on `\r`.
-
-Fix it in the repo checkout (e.g., convert `.devcontainer/post-create.sh` to LF) and re-run **Dev Containers: Rebuild Container** or `bash .devcontainer/post-create.sh`.
-
 ### Port `27017` is already in use
 
 `.devcontainer/docker-compose.yml` publishes `27017:27017` on the host. If a local MongoDB service is already running on port `27017`, stop it before starting the dev container or change the host port mapping in `.devcontainer/docker-compose.yml`.
 
-### Submodule update fails in `post-create.sh`
+### `git clone` fails for a private repository or submodule
 
-`post-create.sh` runs `git submodule update --init --recursive` for `specs/obsidian/World-Model-Vault`. Make sure Git credentials/SSH access to that remote are available, or run the remaining commands (`corepack enable`, `corepack prepare pnpm@10.28.0 --activate`, `pnpm install --frozen-lockfile`, `dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln`) manually if working offline.
+Because the local checkout is not mounted into the container, `git clone --recurse-submodules` requires access to `GIT_REPO_URL` and any submodule remotes. When opening via VS Code Dev Containers, VS Code forwards your host Git credential helper and SSH agent automatically; if using the CLI directly, ensure credentials or SSH agent forwarding are configured (never commit tokens into `.devcontainer/`).
+
+If you need to re-run just the setup steps offline after cloning, run `corepack enable`, `corepack prepare pnpm@10.28.0 --activate`, `pnpm install --frozen-lockfile`, and `dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln` manually.
 
 ### First build takes a long time
 

@@ -84,9 +84,11 @@ Rust/Cargo, Docker-in-Docker, Lean 4, LaTeX, and a `mongo:7.0` service.
 
 To use it, open the repository in VS Code with the Dev Containers extension and
 run **Dev Containers: Reopen in Container** (or use `devcontainer up
---workspace-folder .` from the CLI). On first creation, `post-create.sh`
-initializes submodules and runs `pnpm install --frozen-lockfile` and
-`dotnet restore`.
+--workspace-folder .` from the CLI). The container clones the remote repository
+(`https://github.com/adamal92/offgrid-ops.git`) into a named Docker volume
+(`workspace-data`) rather than mounting or copying your local checkout. On first
+creation, `/usr/local/bin/post-create.sh` clones the repo with submodules and
+runs `pnpm install --frozen-lockfile` and `dotnet restore`.
 
 See [Dev Containers guide](tools/dev-environment/devcontainers.md) for full
 setup instructions, ports, MongoDB connection notes, CLI usage, and

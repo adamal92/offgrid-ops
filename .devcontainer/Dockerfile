@@ -22,4 +22,10 @@ RUN apt-get update \
         | sh -s -- -y --no-modify-path \
     && elan toolchain install "leanprover/lean4:${LEAN_VERSION}" \
     && elan default "leanprover/lean4:${LEAN_VERSION}" \
-    && git lfs install --system
+    && git lfs install --system \
+    && mkdir -p /workspaces/offgrid-ops-monorepo \
+    && chown vscode:vscode /workspaces/offgrid-ops-monorepo
+
+COPY post-create.sh /usr/local/bin/post-create.sh
+RUN sed -i 's/\r$//' /usr/local/bin/post-create.sh \
+    && chmod +x /usr/local/bin/post-create.sh

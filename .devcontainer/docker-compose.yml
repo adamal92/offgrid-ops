@@ -1,13 +1,15 @@
 services:
   devcontainer:
     build:
-      context: ..
-      dockerfile: .devcontainer/Dockerfile
+      context: .
+      dockerfile: Dockerfile
     command: sleep infinity
     volumes:
-      - ..:/workspaces/offgrid-ops-monorepo:cached
+      - workspace-data:/workspaces/offgrid-ops-monorepo
     environment:
       MONGODB_CONNECTION_STRING: mongodb://mongodb:27017
+      GIT_REPO_URL: ${GIT_REPO_URL:-https://github.com/adamal92/offgrid-ops.git}
+      GIT_REPO_BRANCH: ${GIT_REPO_BRANCH:-}
     depends_on:
       mongodb:
         condition: service_healthy
@@ -26,4 +28,5 @@ services:
       retries: 10
 
 volumes:
+  workspace-data:
   mongodb-data:
