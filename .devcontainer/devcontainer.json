@@ -48,7 +48,18 @@
         "rust-lang.rust-analyzer",
         "leanprover.lean4",
         "James-Yu.latex-workshop",
-        "ms-azuretools.vscode-docker"
+        "ms-azuretools.vscode-docker",
+        "waderyan.gitblame",
+        "donjayamanne.git-extension-pack",
+        "mhutchie.git-graph",
+        "donjayamanne.githistory",
+        "GitHub.vscode-github-actions",
+        "codezombiech.gitignore",
+        "Google.google-antigravity",
+        "firsttris.vscode-jest-runner",
+        "mongodb.mongodb-vscode",
+        "mohsen1.prettify-json",
+        "redhat.vscode-yaml"
       ]
     }
   }
