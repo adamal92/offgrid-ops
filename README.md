@@ -1,5 +1,65 @@
 # OffgridOpsMonorepo
 
+Main Monorepo Index File: [DOCUMENTATION INDEX](DOCUMENTATION_INDEX.md)
+
+## Supported Nx commands
+
+Use `corepack pnpm exec nx <command>` for workspace-level operations and
+`corepack pnpm exec nx run <project>:<target>` for a specific project target.
+Project names containing `/` or `@` must be passed as shown below.
+
+Workspace discovery and project graph:
+
+```sh
+corepack pnpm exec nx show projects
+corepack pnpm exec nx show project @offgrid-ops-monorepo/takeoff-client
+corepack pnpm exec nx graph
+```
+
+Run tasks across supported projects:
+
+```sh
+# Takeoff client
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:test
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:lint
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-client:serve
+
+# Takeoff server
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-server:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-server:test
+corepack pnpm exec nx run @offgrid-ops-monorepo/takeoff-server:serve
+
+# Edger
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:test
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:lint
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger:serve
+
+# Edger end-to-end tests
+corepack pnpm exec nx run @offgrid-ops-monorepo/edger-e2e:e2e
+
+# Rust projects
+corepack pnpm exec nx run @offgrid-ops-monorepo/rust/rust-edge:build:rust
+corepack pnpm exec nx run @offgrid-ops-monorepo/rust/rust-firmware:build:rust
+
+# Lean formal models
+corepack pnpm exec nx run @offgrid-ops-monorepo/formal-models/Lean:build
+corepack pnpm exec nx run @offgrid-ops-monorepo/formal-models/Lean:check
+corepack pnpm exec nx run @offgrid-ops-monorepo/formal-models/Lean:clean
+```
+
+For a batch of projects, use Nx run-many:
+
+```sh
+corepack pnpm exec nx run-many -t build
+corepack pnpm exec nx run-many -t test
+corepack pnpm exec nx run-many -t lint --projects=@offgrid-ops-monorepo/takeoff-client,@offgrid-ops-monorepo/edger,@offgrid-ops-monorepo/edger-e2e
+```
+
+Available targets vary by project. Run `nx show project <project-name>` or
+`nx show projects` to confirm targets in the current workspace.
+
 ## Takeoff-33.50
 
 Takeoff-33.50 is integrated at `apps/takeoff` as a Git subtree. Its original
@@ -17,11 +77,31 @@ corepack pnpm exec nx test @offgrid-ops-monorepo/takeoff-server
 corepack pnpm exec nx serve @offgrid-ops-monorepo/takeoff-server
 ```
 
-The root dev container provides Node 24, pnpm, Bun, .NET 8, Rust/Cargo, Docker,
-Lean 4, and LaTeX. Open the repository in a Dev Container and use
-`pnpm install --frozen-lockfile` plus the Nx commands above.
+## Dev Container
+
+The root dev container (`.devcontainer/`) supports optional, composable
+installations of Node 24/pnpm, Bun, .NET 11, Rust/Cargo, Lean 4, LaTeX,
+Docker-in-Docker, and an optional `mongo:7.0` service. Copy
+`.devcontainer/.env.example` to `.devcontainer/.env` and set any combination of
+`INSTALL_*` flags (and `COMPOSE_PROFILES=mongodb`) to choose what is installed
+in the same container.
+
+To use it, open the repository in VS Code with the Dev Containers extension and
+run **Dev Containers: Reopen in Container** (or use `devcontainer up
+--workspace-folder .` from the CLI). The container clones the remote repository
+(`https://github.com/adamal92/offgrid-ops.git`) into a named Docker volume
+(`workspace-data`) rather than mounting or copying your local checkout. On first
+creation, `/usr/local/bin/post-create.sh` clones the repo with submodules and
+runs dependency setup only for the toolchains installed in the container.
+
+See [Dev Containers guide](tools/dev-environment/devcontainers.md) for full
+setup instructions, technology toggles, ports, MongoDB connection notes, CLI
+usage, and troubleshooting.
+
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
+
+---
 
 ✨ Your new, shiny [Nx workspace](https://nx.dev) is ready ✨.
 

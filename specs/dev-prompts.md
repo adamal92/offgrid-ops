@@ -1,1 +1,0 @@
-> the LEAN4 up & build times are really slow. fix it

@@ -4,7 +4,7 @@
 
 - Docker with the Compose plugin for the full containerized application.
 - Node.js 22 and Corepack for client development.
-- .NET 8 SDK for server development and tests.
+- .NET 11 SDK for server development and tests.
 - MongoDB locally, or Docker for the containerized MongoDB service.
 
 ## Start the full stack
