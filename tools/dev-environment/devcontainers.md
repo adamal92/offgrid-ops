@@ -83,19 +83,22 @@ Configuration lives in `.devcontainer/`:
 `.devcontainer/post-create.sh` is copied into the image at `/usr/local/bin/post-create.sh` (with CRLF line endings normalized to LF during build) and runs on container creation and start:
 
 1. Normalizes ownership of `/workspaces/offgrid-ops-monorepo` to `vscode` and adds it to Git `safe.directory`.
-2. If `/workspaces/offgrid-ops-monorepo/.git` does not exist yet, clones `GIT_REPO_URL` (default `https://github.com/adamal92/offgrid-ops.git`) with `--recurse-submodules` (and `--branch "$GIT_REPO_BRANCH"` if set) into the empty `workspace-data` volume.
-3. Runs `git submodule update --init --recursive` (keeps `specs/obsidian/World-Model-Vault` initialized).
-4. Runs `corepack enable` and `corepack prepare pnpm@10.28.0 --activate`.
-5. Runs `pnpm install --frozen-lockfile`.
-6. Runs `dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln`.
-7. Prints installed versions for `node`, `pnpm`, `dotnet`, `rustc`, `cargo`, `lean`, `lake`, and `latexmk`.
+2. Configures global Git `user.name` and `user.email` from `GIT_USER_NAME` / `GIT_USER_EMAIL` if provided, or otherwise copies them (only those two keys, leaving credential helpers untouched) from your host `~/.gitconfig` mounted read-only at `/tmp/host-gitconfig`.
+3. If `/workspaces/offgrid-ops-monorepo/.git` does not exist yet, clones `GIT_REPO_URL` (default `https://github.com/adamal92/offgrid-ops.git`) with `--recurse-submodules` (and `--branch "$GIT_REPO_BRANCH"` if set) into the empty `workspace-data` volume.
+4. Runs `git submodule update --init --recursive` (keeps `specs/obsidian/World-Model-Vault` initialized).
+5. Runs `corepack enable` and `corepack prepare pnpm@10.28.0 --activate`.
+6. Runs `pnpm install --frozen-lockfile`.
+7. Runs `dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln`.
+8. Prints installed versions for `node`, `pnpm`, `dotnet`, `rustc`, `cargo`, `lean`, `lake`, and `latexmk`.
 
-To target a fork or specific branch before creating the container, set environment variables when starting Compose / Dev Container CLI:
+To target a fork/branch or override Git commit identity before creating the container, set environment variables when starting Compose / Dev Container CLI:
 
 | Variable | Default | Description |
 | --- | --- | --- |
 | `GIT_REPO_URL` | `https://github.com/adamal92/offgrid-ops.git` | Remote Git URL cloned into `workspace-data`. |
 | `GIT_REPO_BRANCH` | _(empty — remote default branch)_ | Optional branch or tag passed to `git clone --branch`. |
+| `GIT_USER_NAME` | _(copied from host `~/.gitconfig`)_ | Optional override for global Git `user.name` inside the container. |
+| `GIT_USER_EMAIL` | _(copied from host `~/.gitconfig`)_ | Optional override for global Git `user.email` inside the container. |
 
 Re-run `bash /usr/local/bin/post-create.sh` (or the individual `pnpm install` / `dotnet restore` commands) whenever dependencies change. Because the script is baked into the image, rebuild the container after editing `.devcontainer/post-create.sh`.
 

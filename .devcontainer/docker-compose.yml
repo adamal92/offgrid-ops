@@ -6,10 +6,13 @@ services:
     command: sleep infinity
     volumes:
       - workspace-data:/workspaces/offgrid-ops-monorepo
+      - ${USERPROFILE:-${HOME}}/.gitconfig:/tmp/host-gitconfig:ro
     environment:
       MONGODB_CONNECTION_STRING: mongodb://mongodb:27017
       GIT_REPO_URL: ${GIT_REPO_URL:-https://github.com/adamal92/offgrid-ops.git}
       GIT_REPO_BRANCH: ${GIT_REPO_BRANCH:-}
+      GIT_USER_NAME: ${GIT_USER_NAME:-}
+      GIT_USER_EMAIL: ${GIT_USER_EMAIL:-}
     depends_on:
       mongodb:
         condition: service_healthy

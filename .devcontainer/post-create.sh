@@ -26,6 +26,24 @@ if ! git config --global --get-all safe.directory 2>/dev/null | grep -Fxq "$repo
   git config --global --add safe.directory "$repo_root"
 fi
 
+host_gitconfig="/tmp/host-gitconfig"
+git_user_name="${GIT_USER_NAME:-}"
+git_user_email="${GIT_USER_EMAIL:-}"
+
+if [[ -z "$git_user_name" ]] && ! git config --global --get user.name >/dev/null 2>&1 && [[ -f "$host_gitconfig" ]]; then
+  git_user_name="$(git config --file "$host_gitconfig" --get user.name 2>/dev/null || true)"
+fi
+if [[ -z "$git_user_email" ]] && ! git config --global --get user.email >/dev/null 2>&1 && [[ -f "$host_gitconfig" ]]; then
+  git_user_email="$(git config --file "$host_gitconfig" --get user.email 2>/dev/null || true)"
+fi
+
+if [[ -n "$git_user_name" ]]; then
+  git config --global user.name "$git_user_name"
+fi
+if [[ -n "$git_user_email" ]]; then
+  git config --global user.email "$git_user_email"
+fi
+
 if [[ ! -d "$repo_root/.git" ]]; then
   if [[ -n "$(find "$repo_root" -mindepth 1 -maxdepth 1 -print -quit)" ]]; then
     echo "Refusing to clone into non-empty directory without a Git repository: $repo_root" >&2
