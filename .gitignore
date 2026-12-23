@@ -56,3 +56,4 @@ specs/formal-models/Lean/.lake/
 packages/rust/**/*.exe
 .nx/polygraph
 .devcontainer/.env
+.pnpm-store/
