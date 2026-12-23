@@ -62,16 +62,50 @@ fi
 cd "$repo_root"
 
 git submodule update --init --recursive
-corepack enable
-corepack prepare pnpm@10.28.0 --activate
-pnpm install --frozen-lockfile
-dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln
 
-node --version
-pnpm --version
-dotnet --version
-rustc --version
-cargo --version
-lean --version
-lake --version
-latexmk --version | head -n 1
+if command -v dockerd >/dev/null 2>&1 && ! docker info >/dev/null 2>&1; then
+  echo "Starting Docker daemon..."
+  sudo -n sh -c 'nohup dockerd </dev/null >/var/log/dockerd.log 2>&1 &' || true
+  for _ in $(seq 1 15); do
+    if docker info >/dev/null 2>&1; then
+      break
+    fi
+    sleep 1
+  done
+  if ! docker info >/dev/null 2>&1; then
+    echo "Warning: Docker daemon did not become ready. Check /var/log/dockerd.log." >&2
+  fi
+fi
+
+if command -v node >/dev/null 2>&1; then
+  if ! command -v pnpm >/dev/null 2>&1; then
+    corepack enable
+    corepack prepare "pnpm@${PNPM_VERSION:-10.28.0}" --activate
+  fi
+  if [[ -f "package.json" && -f "pnpm-lock.yaml" ]]; then
+    pnpm install --frozen-lockfile
+  fi
+else
+  echo "Skipping pnpm install (Node.js/TypeScript not installed)."
+fi
+
+if command -v dotnet >/dev/null 2>&1; then
+  if [[ -f "apps/takeoff/server/SparkySparky/SparkySparky.sln" ]]; then
+    dotnet restore apps/takeoff/server/SparkySparky/SparkySparky.sln
+  fi
+else
+  echo "Skipping dotnet restore (.NET SDK not installed)."
+fi
+
+echo ""
+echo "Installed toolchains:"
+command -v node >/dev/null 2>&1 && node --version || echo "node: not installed"
+command -v pnpm >/dev/null 2>&1 && pnpm --version || echo "pnpm: not installed"
+command -v bun >/dev/null 2>&1 && bun --version || echo "bun: not installed"
+command -v dotnet >/dev/null 2>&1 && dotnet --version || echo "dotnet: not installed"
+command -v rustc >/dev/null 2>&1 && rustc --version || echo "rustc: not installed"
+command -v cargo >/dev/null 2>&1 && cargo --version || echo "cargo: not installed"
+command -v lean >/dev/null 2>&1 && lean --version || echo "lean: not installed"
+command -v lake >/dev/null 2>&1 && lake --version || echo "lake: not installed"
+command -v latexmk >/dev/null 2>&1 && latexmk --version | head -n 1 || echo "latexmk: not installed"
+command -v docker >/dev/null 2>&1 && docker --version || echo "docker: not installed"

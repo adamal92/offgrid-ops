@@ -3,6 +3,18 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        INSTALL_TS: ${INSTALL_TS:-true}
+        INSTALL_DOTNET: ${INSTALL_DOTNET:-true}
+        INSTALL_RUST: ${INSTALL_RUST:-true}
+        INSTALL_BUN: ${INSTALL_BUN:-true}
+        INSTALL_LEAN: ${INSTALL_LEAN:-true}
+        INSTALL_LATEX: ${INSTALL_LATEX:-true}
+        INSTALL_DOCKER: ${INSTALL_DOCKER:-true}
+        NODE_VERSION: ${NODE_VERSION:-24.21.0}
+        PNPM_VERSION: ${PNPM_VERSION:-10.28.0}
+        DOTNET_VERSION: ${DOTNET_VERSION:-11.0}
+        LEAN_VERSION: ${LEAN_VERSION:-v4.34.1}
     command: sleep infinity
     volumes:
       - workspace-data:/workspaces/offgrid-ops-monorepo
@@ -16,10 +28,13 @@ services:
     depends_on:
       mongodb:
         condition: service_healthy
+        required: false
     privileged: true
 
   mongodb:
     image: mongo:7.0
+    profiles:
+      - mongodb
     ports:
       - "27017:27017"
     volumes:

@@ -79,8 +79,12 @@ corepack pnpm exec nx serve @offgrid-ops-monorepo/takeoff-server
 
 ## Dev Container
 
-The root dev container (`.devcontainer/`) provides Node 24, pnpm, Bun, .NET 11,
-Rust/Cargo, Docker-in-Docker, Lean 4, LaTeX, and a `mongo:7.0` service.
+The root dev container (`.devcontainer/`) supports optional, composable
+installations of Node 24/pnpm, Bun, .NET 11, Rust/Cargo, Lean 4, LaTeX,
+Docker-in-Docker, and an optional `mongo:7.0` service. Copy
+`.devcontainer/.env.example` to `.devcontainer/.env` and set any combination of
+`INSTALL_*` flags (and `COMPOSE_PROFILES=mongodb`) to choose what is installed
+in the same container.
 
 To use it, open the repository in VS Code with the Dev Containers extension and
 run **Dev Containers: Reopen in Container** (or use `devcontainer up
@@ -88,11 +92,11 @@ run **Dev Containers: Reopen in Container** (or use `devcontainer up
 (`https://github.com/adamal92/offgrid-ops.git`) into a named Docker volume
 (`workspace-data`) rather than mounting or copying your local checkout. On first
 creation, `/usr/local/bin/post-create.sh` clones the repo with submodules and
-runs `pnpm install --frozen-lockfile` and `dotnet restore`.
+runs dependency setup only for the toolchains installed in the container.
 
 See [Dev Containers guide](tools/dev-environment/devcontainers.md) for full
-setup instructions, ports, MongoDB connection notes, CLI usage, and
-troubleshooting.
+setup instructions, technology toggles, ports, MongoDB connection notes, CLI
+usage, and troubleshooting.
 
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
