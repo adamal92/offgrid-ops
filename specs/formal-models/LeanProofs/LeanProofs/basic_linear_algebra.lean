@@ -13,6 +13,8 @@ open Set
 
 namespace BasicLinearAlgebra
 
+-- Chapter 1.1: Operations On a Set
+
 -- H 1.1.1
 -- def closed_group { α : Type } (A: Set α) (a, b : α) (f: A × A → A) : Prop :=
 --   (∀a,b ∈ A (f(a, b) ∈ A))
@@ -83,5 +85,37 @@ theorem linear_rationals : (
   -- ∧ inverse_element ℚ (· + ·) 0 (fun a => -a)
   -- ∧ ∀a∈ ℕ, ∀b∈ ℕ, b ≠ 0 → ∃q∈ ℚ, a = q * b
 ) := by sorry
+
+
+-- Chapter 1.2: Fields
+
+-- Def 1.2.1
+def isField {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ : α) : Prop :=
+  set_closed_under A f
+  ∧ set_closed_under A g
+  ∧ associative A f
+  ∧ associative A g
+  ∧ commutative A f
+  ∧ commutative A g
+  ∧ distributive A f g
+  ∧ identity_element A f e₁
+  ∧ identity_element A g e₂
+  ∧ e₁ ≠ e₂
+  ∧ ∀ a ∈ A, ∃ inv₁ ∈ A, f a inv₁ = e₁ ∧ f inv₁ a = e₁
+  ∧ ∀ b ∈ A, b ≠ e₁ → ∃ inv₂ ∈ A, g b inv₂ = e₂ ∧ g inv₂ b = e₂
+
+structure FieldStructure {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ : α) where
+  closed_under_f : set_closed_under A f
+  closed_under_g : set_closed_under A g
+  associative_f : associative A f
+  associative_g : associative A g
+  commutative_f : commutative A f
+  commutative_g : commutative A g
+  distributive_fg : distributive A f g
+  identity_element_f : identity_element A f e₁
+  identity_element_g : identity_element A g e₂
+  distinct_identities : e₁ ≠ e₂
+  additive_inverse_exists : ∀ a ∈ A, ∃ inv₁ ∈ A, f a inv₁ = e₁ ∧ f inv₁ a = e₁
+  multiplicative_inverse_exists : ∀ b ∈ A, b ≠ e₁ → ∃ inv₂ ∈ A, g b inv₂ = e₂ ∧ g inv₂ b = e₂
 
 end BasicLinearAlgebra
