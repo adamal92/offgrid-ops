@@ -126,6 +126,25 @@ theorem exact_single_identity_element {α : Type} (A : Set α) (f g : α → α 
 theorem single_identity_element {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ a : α)
   (ha : a ∈ A) (field : FieldStructure A f g e₁ e₂) : ∃! b ∈ A, f a b = e₁ := by
   obtain ⟨i, hiA, hi⟩ := field.additive_inverse_exists a ha
+  have unique_solutions :
+      ∀ b ∈ A, ∀ c ∈ A, f a b = e₁ → f a c = e₁ → b = c := by
+    intro b hb c hc hab hac
+    calc
+      b = f e₁ b := (field.identity_element_f b hb).2.symm
+      _ = f (f i a) b := by rw [← hi.2]
+      _ = f i (f a b) := (field.associative_f i hiA a ha b hb).1
+      _ = f i e₁ := by rw [hab]
+      _ = f i (f a c) := by rw [hac]
+      _ = f (f i a) c := (field.associative_f i hiA a ha c hc).1.symm
+      _ = f e₁ c := by rw [hi.2]
+      _ = c := (field.identity_element_f c hc).2
+  refine ⟨i, ⟨hiA, hi.1⟩, ?_⟩
+  intro b hb
+  exact (unique_solutions i hiA b hb.1 hi.1 hb.2).symm
+
+theorem single_identity_element_1 {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ a : α)
+  (ha : a ∈ A) (field : FieldStructure A f g e₁ e₂) : ∃! b ∈ A, f a b = e₁ := by
+  obtain ⟨i, hiA, hi⟩ := field.additive_inverse_exists a ha
   refine ⟨i, ⟨hiA, hi.1⟩, ?_⟩
   intro b hb
   calc
@@ -135,17 +154,5 @@ theorem single_identity_element {α : Type} (A : Set α) (f g : α → α → α
     _ = f i e₁ := by rw [hb.2]
     _ = i := (field.identity_element_f i hiA).1
 
-
-
-  -- have h := field.additive_inverse_exists a (by simp [Set.mem_univ])
-  -- cases h with | intro inv₁ h_inv₁ =>
-  --   use inv₁
-  --   constructor
-  --   · exact h_inv₁.1
-  --   · intro b hb
-  --     have h_b := field.additive_inverse_exists a (by simp [Set.mem_univ])
-  --     cases h_b with | intro inv₁' h_inv₁' =>
-  --       have h_eq := h_inv₁.1.trans (h_inv₁'.1.symm)
-  --       rw [h_eq]
 
 end BasicLinearAlgebra
