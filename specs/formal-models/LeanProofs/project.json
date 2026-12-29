@@ -17,7 +17,7 @@
     "check": {
       "executor": "nx:run-commands",
       "options": {
-        "command": "lake check",
+        "command": "lake check-build",
         "cwd": "specs/formal-models/LeanProofs"
       }
     },
