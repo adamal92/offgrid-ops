@@ -154,5 +154,31 @@ theorem single_identity_element_1 {α : Type} (A : Set α) (f g : α → α → 
     _ = f i e₁ := by rw [hb.2]
     _ = i := (field.identity_element_f i hiA).1
 
+-- Def 1.2.3
+def the_opposite_element {α : Type} (A : Set α) (f : α → α → α) (a a_1 : α) : Prop :=
+  ∃ inv ∈ A, f a inv = a_1 ∧ f inv a = a_1
+
+-- Claim 1.2.4
+def single_inverse_element {α : Type} (A : Set α) (f g : α → α → α) (a a₁ e₁ e₂ : α)
+  (F : FieldStructure A f g e₁ e₂) (ha: a ∈ A) (hb: a ≠ e₁) : Prop :=
+  ∃! a₁ ∈ A, g a a₁ = e₂
+  -- ∃ inv ∈ A, f a inv = e₁ ∧ f inv a = e₁
+
+-- def single_inverse_element {α : Type} (A : Set α) (g : α → α → α) (a e₂ : α) : Prop :=
+--   ∃! a₁ ∈ A, g a a₁ = e₂
+
+-- Def 1.2.5
+def the_inverse_element {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ : α) (a : α) : Prop :=
+  ∃ inv ∈ A, g a inv = e₂ ∧ g inv a = e₂
+
+-- Claim
+theorem additive_identity_multiplication {α : Type}
+  (A : Set α)
+  (f g : α → α → α)
+  (e₁ e₂ : α)
+  (F : FieldStructure A f g e₁ e₂) :
+    ∀ F : FieldStructure A f g e₁ e₂, ∀ a ∈ A, g a e₂ = e₂ ∧ g e₂ a = e₂ := by sorry
+    -- f (g a (f e₁ e₁))
+
 
 end BasicLinearAlgebra
