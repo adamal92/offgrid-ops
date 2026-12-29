@@ -172,13 +172,23 @@ def the_inverse_element {α : Type} (A : Set α) (f g : α → α → α) (e₁ 
   ∃ inv ∈ A, g a inv = e₂ ∧ g inv a = e₂
 
 -- Claim
-theorem additive_identity_multiplication {α : Type}
+theorem additive_identity_multiplication_a {α : Type}
   (A : Set α)
   (f g : α → α → α)
   (e₁ e₂ : α)
   (F : FieldStructure A f g e₁ e₂) :
     ∀ F : FieldStructure A f g e₁ e₂, ∀ a ∈ A, g a e₂ = e₂ ∧ g e₂ a = e₂ := by sorry
     -- f (g a (f e₁ e₁))
+
+-- Claim
+theorem additive_identity_multiplication {α : Type}
+  (A : Set α)
+  (f g : α → α → α)
+  (e₁ e₂ : α)
+  (F : FieldStructure A f g e₁ e₂) :
+    ∀ F : FieldStructure A f g e₁ e₂, ∀ a ∈ A, g a e₁ = e₁ ∧ g e₁ a = e₁ := by sorry
+    -- f (g a (f e₁ e₁))
+
 
 
 end BasicLinearAlgebra
