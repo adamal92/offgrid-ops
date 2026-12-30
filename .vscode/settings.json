@@ -12,7 +12,9 @@
     "workers": "trigger",
     "out-tsc": "dist",
     "SQLite": "database",
-    "portfolio-website": "Ui"
+    "portfolio-website": "Ui",
+    "CS": "Graphql",
+    "Physics": "React-components"
   },
   "material-icon-theme.files.associations": {
     "*bun*": "bun",

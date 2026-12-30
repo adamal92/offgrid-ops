@@ -118,6 +118,25 @@ structure FieldStructure {α : Type} (A : Set α) (f g : α → α → α) (e₁
   additive_inverse_exists : ∀ a ∈ A, ∃ inv₁ ∈ A, f a inv₁ = e₁ ∧ f inv₁ a = e₁
   multiplicative_inverse_exists : ∀ b ∈ A, b ≠ e₁ → ∃ inv₂ ∈ A, g b inv₂ = e₂ ∧ g inv₂ b = e₂
 
+structure FullFieldStructure {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ : α) where
+  closed_under_f : set_closed_under A f
+  closed_under_g : set_closed_under A g
+  associative_f : associative A f
+  associative_g : associative A g
+  commutative_f : commutative A f
+  commutative_g : commutative A g
+  distributive_fg : distributive A f g
+  identity_element_f : identity_element A f e₁
+  identity_element_g : identity_element A g e₂
+  distinct_identities : e₁ ≠ e₂
+  additive_inverse_exists : ∀ a ∈ A, ∃ inv₁ ∈ A, f a inv₁ = e₁ ∧ f inv₁ a = e₁
+  multiplicative_inverse_exists : ∀ b ∈ A, b ≠ e₁ → ∃ inv₂ ∈ A, g b inv₂ = e₂ ∧ g inv₂ b = e₂
+  f: α → α → α
+  g: α → α → α
+  e₁: α
+  e₂: α
+  A: Set α
+
 theorem exact_single_identity_element {α : Type} (A : Set α) (f g : α → α → α) (e₁ e₂ : α)
   (h : FieldStructure A f g e₁ e₂) : e₁ ≠ e₂ := by
   exact h.distinct_identities
@@ -189,6 +208,65 @@ theorem additive_identity_multiplication {α : Type}
     ∀ F : FieldStructure A f g e₁ e₂, ∀ a ∈ A, g a e₁ = e₁ ∧ g e₁ a = e₁ := by sorry
     -- f (g a (f e₁ e₁))
 
+-- Theorem 1.2.6
+theorem zero_multiplication_auto {α : Type}
+  (A : Set α)
+  (f g : α → α → α)
+  (e₁ e₂ a b : α)
+  (F : FieldStructure A f g e₁ e₂) :
+    ∀ a ∈ A, g a e₁ = e₁ ∧ g e₁ a = e₁ := by
+  intro a ha
+  have h := additive_identity_multiplication A f g e₁ e₂ F F a ha
+  exact h
 
+theorem zero_multiplication {α : Type}
+  (A : Set α)
+  (f g : α → α → α)
+  (e₁ e₂ a b : α)
+  (F : FieldStructure A f g e₁ e₂)
+  (hab : a ∈ A ∧ b ∈ A) :
+    g a b = e₁ ↔ a = e₁ ∨ b = e₁ := by
+  sorry
+
+-- Conclusion 1.2.7
+theorem zero_not_inversable {α : Type}
+  (A : Set α)
+  (f g : α → α → α)
+  (e₁ e₂ a b : α)
+  (F : FieldStructure A f g e₁ e₂)
+  (hab : a ∈ A ∧ b ∈ A) :
+    ¬∃a, g e₁ a = e₂ := by sorry
+  -- have zm := zero_multiplication A f g e₁ e₂ a b F hab
+  -- have zero := ∀ a ∈ A, g a e₁ = e₁
+  -- have ne := e₁ ≠ e₂
+  -- zm
+  -- intro ∀ a ∈ A, g e₁ a ≠ e₂ by
+  --   intro a ha
+  --   have h := zero_multiplication_auto A f g e₁ e₂ F F a ha
+  --   have h1 := h.1
+  --   have h2 := h.2
+  --   have h3 := ne
+  --   contradiction
+
+-- should return [propext, Classical.choice, Quot.sound] (or some subset of these axioms)
+#print axioms single_identity_element
+
+-- Commutativity:
+
+-- p ∧ q ↔ q ∧ p
+
+-- p ∨ q ↔ q ∨ p
+
+-- Associativity:
+
+-- (p ∧ q) ∧ r ↔ p ∧ (q ∧ r)
+
+-- (p ∨ q) ∨ r ↔ p ∨ (q ∨ r)
+
+-- Distributivity:
+
+-- p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)
+
+-- p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r)
 
 end BasicLinearAlgebra
